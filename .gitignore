@@ -58,3 +58,14 @@ x86/
 
 # 备份文件
 *.bak
+
+# MSBuild 构建跟踪与中间产物
+*.tlog
+*.recipe
+*.lastbuildstate
+*.FileListAbsolute.txt
+BuildLog.htm
+*.CppClean.log
+
+# 构建与运行日志
+*.log
