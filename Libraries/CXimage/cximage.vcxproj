@@ -116,7 +116,7 @@
     <Lib>
       <AdditionalDependencies>zlib.lib;jpeg.lib;png.lib;tiff.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(OutDir)cximage.lib</OutputFile>
-      <AdditionalLibraryDirectories>..\Output\Lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\Output\Lib;..\lib\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <SuppressStartupBanner>true</SuppressStartupBanner>
     </Lib>
     <Bscmake>
@@ -151,7 +151,7 @@ xcopy *.h ..\..\Include\cximage\ /QDRY</Command>
     <Lib>
       <AdditionalDependencies>zlib_ud.lib;jpeg_ud.lib;png_ud.lib;tiff_ud.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(OutDir)cximage_ud.lib</OutputFile>
-      <AdditionalLibraryDirectories>..\Output\Lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\Output\Lib;..\lib\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <SuppressStartupBanner>true</SuppressStartupBanner>
     </Lib>
     <Bscmake>
@@ -186,7 +186,7 @@ xcopy *.h ..\..\Include\cximage\ /QDRY</Command>
     <Lib>
       <AdditionalDependencies>zlib_u.lib;jpeg_u.lib;png_u.lib;tiff_u.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(OutDir)cximage_u.lib</OutputFile>
-      <AdditionalLibraryDirectories>..\Output\Lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\Output\Lib;..\lib\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <SuppressStartupBanner>true</SuppressStartupBanner>
     </Lib>
     <Bscmake>
