@@ -41,7 +41,6 @@
 bin/
 bin-int/
 lib/
-Output/
 Release/
 Debug/
 x64/
@@ -69,3 +68,13 @@ BuildLog.htm
 
 # 构建与运行日志
 *.log
+
+# ===== Output 目录：保留头文件与第三方导入库，忽略编译产物 =====
+**/Output/**
+!**/Output/**/*.h
+!**/Output/**/*.hpp
+!**/Output/**/*.inl
+!Output/lib/SpeedTreeRT.lib
+!Output/lib/SpeedTreeRT_d.lib
+!Output/lib/speedtreert.def
+!Output/lib/fmodex_vc.lib
