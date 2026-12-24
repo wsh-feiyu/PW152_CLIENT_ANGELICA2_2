@@ -116,7 +116,7 @@
       <OutputFile>.\ZLibLib___Win32_Release/ZLibLib.bsc</OutputFile>
     </Bscmake>
     <PostBuildEvent>
-      <Command>xcopy "$(TargetDir)*.lib" "..\lib\" /Y/D/Q/R
+      <Command>xcopy ".\Release\zlib.lib" "..\lib\" /Y/D/Q/R
 xcopy ".\*.h" "..\include\zlib\" /Y/D/Q/R 
 </Command>
     </PostBuildEvent>
