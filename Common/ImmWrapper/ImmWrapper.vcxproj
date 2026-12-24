@@ -72,7 +72,7 @@ copy .\header\*.h ..\Output\3rdsdk\include\*.h
     </Midl>
     <ClCompile>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>$(SolutionDir)Angelica2_2\Output\a3dsdk\include;$(SolutionDir)Angelica2_2\Output\afsdk\include;$(SolutionDir)Angelica2_2\Output\amsdk\include;$(SolutionDir)Angelica2_2\Output\acsdk\include;.\Header</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)Angelica2_2\Angelica3D\Header;$(SolutionDir)Angelica2_2\AngelicaMedia\Header;.\Header;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;IMMWRAPPER_EXPORTS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MinimalRebuild>true</MinimalRebuild>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
@@ -126,7 +126,7 @@ copy .\header\*.h ..\Output\3rdsdk\include\*.h
     <ClCompile>
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
-      <AdditionalIncludeDirectories>./header;..\AngelicaMedia\Header;..\AngelicaCommon\Header;..\Angelica3D\Header;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>.\Header;$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)Angelica2_2\Angelica3D\Header;$(SolutionDir)Angelica2_2\AngelicaMedia\Header;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;IMMWRAPPER_EXPORTS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>

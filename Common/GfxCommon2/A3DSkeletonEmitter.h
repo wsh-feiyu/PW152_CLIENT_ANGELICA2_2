@@ -13,7 +13,7 @@
 #ifndef _A3DSkeletonEmitter_H_
 #define _A3DSkeletonEmitter_H_
 
-#include <hash_map>
+#include <unordered_map>
 
 ///////////////////////////////////////////////////////////////////////////
 //	
@@ -67,7 +67,8 @@ private:	//	Attributes
 
 
 	typedef int BoneIdxPair;
-	typedef stdext::hash_map<BoneIdxPair, float> Pair2DistanceMap;
+	// 新版 MSVC 已移除 <hash_map>，改用 std::unordered_map
+	typedef std::unordered_map<BoneIdxPair, float> Pair2DistanceMap;
 
 	float m_fTotalBoneLength;
 

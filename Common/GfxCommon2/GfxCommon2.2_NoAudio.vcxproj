@@ -132,7 +132,7 @@
     <ClCompile>
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
-      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Engine\Angelica3D\Header;$(SolutionDir)Engine\AngelicaMedia\Header;$(SolutionDir)Engine\AngelicaFile\Header;$(SolutionDir)Engine\AngelicaCommon\Header;$(SolutionDir)Common\AudioEngine\;$(SolutionDir)Common\LuaWrapper\;$(SolutionDir)Libraries\Lua5.1\;$(SolutionDir)Common\GfxCommon2\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Angelica2_2\Angelica3D\Header;$(SolutionDir)Angelica2_2\AngelicaMedia\Header;$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)Common\AudioEngine\;$(SolutionDir)Common\LuaWrapper\;$(SolutionDir)Libraries\Lua5.1\;$(SolutionDir)Common\GfxCommon2\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;UNICODE;A3D_PHYSX;_CRT_SECURE_NO_WARNINGS;_ANGELICA22;%(PreprocessorDefinitions);_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
@@ -168,7 +168,7 @@
     <ClCompile>
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
-      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Engine\Angelica3D\Header;$(SolutionDir)Engine\AngelicaMedia\Header;$(SolutionDir)Engine\AngelicaFile\Header;$(SolutionDir)Engine\AngelicaCommon\Header;$(SolutionDir)Common\AudioEngine\;$(SolutionDir)Common\LuaWrapper\;$(SolutionDir)Libraries\Lua5.1\;$(SolutionDir)Common\GfxCommon2\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Angelica2_2\Angelica3D\Header;$(SolutionDir)Angelica2_2\AngelicaMedia\Header;$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)Common\AudioEngine\;$(SolutionDir)Common\LuaWrapper\;$(SolutionDir)Libraries\Lua5.1\;$(SolutionDir)Common\GfxCommon2\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;UNICODE;_CRT_SECURE_NO_WARNINGS;_ANGELICA22;%(PreprocessorDefinitions);_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
@@ -204,7 +204,7 @@
     <ClCompile>
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
-      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Engine\Angelica3D\Header;$(SolutionDir)Engine\AngelicaMedia\Header;$(SolutionDir)Engine\AngelicaFile\Header;$(SolutionDir)Engine\AngelicaCommon\Header;$(SolutionDir)Common\AudioEngine\;$(SolutionDir)Common\LuaWrapper\;$(SolutionDir)Libraries\Lua5.1\;$(SolutionDir)Common\GfxCommon2\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Angelica2_2\Angelica3D\Header;$(SolutionDir)Angelica2_2\AngelicaMedia\Header;$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)Common\AudioEngine\;$(SolutionDir)Common\LuaWrapper\;$(SolutionDir)Libraries\Lua5.1\;$(SolutionDir)Common\GfxCommon2\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;UNICODE;A3D_PHYSX;_CRT_SECURE_NO_WARNINGS;_ANGELICA22;%(PreprocessorDefinitions);_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
@@ -241,7 +241,7 @@
     <ClCompile>
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
-      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Engine\Angelica3D\Header;$(SolutionDir)Engine\AngelicaMedia\Header;$(SolutionDir)Engine\AngelicaFile\Header;$(SolutionDir)Engine\AngelicaCommon\Header;$(SolutionDir)Common\AudioEngine\;$(SolutionDir)Common\LuaWrapper\;$(SolutionDir)Libraries\Lua5.1\;$(SolutionDir)Common\GfxCommon2\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Angelica2_2\Angelica3D\Header;$(SolutionDir)Angelica2_2\AngelicaMedia\Header;$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)Common\AudioEngine\;$(SolutionDir)Common\LuaWrapper\;$(SolutionDir)Libraries\Lua5.1\;$(SolutionDir)Common\GfxCommon2\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;UNICODE;_CRT_SECURE_NO_WARNINGS;_ANGELICA22;%(PreprocessorDefinitions);_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
@@ -277,7 +277,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='PhyDebug|Win32'">
     <ClCompile>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Engine\Angelica3D\Header;$(SolutionDir)Engine\AngelicaMedia\Header;$(SolutionDir)Engine\AngelicaFile\Header;$(SolutionDir)Engine\AngelicaCommon\Header;$(SolutionDir)Common\AudioEngine\;$(SolutionDir)Common\LuaWrapper\;$(SolutionDir)Libraries\Lua5.1\;$(SolutionDir)Common\GfxCommon2\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Angelica2_2\Angelica3D\Header;$(SolutionDir)Angelica2_2\AngelicaMedia\Header;$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)Common\AudioEngine\;$(SolutionDir)Common\LuaWrapper\;$(SolutionDir)Libraries\Lua5.1\;$(SolutionDir)Common\GfxCommon2\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;_DEBUG;_LIB;UNICODE;A3D_PHYSX;_CRT_SECURE_NO_WARNINGS;_ANGELICA22;%(PreprocessorDefinitions);_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS</PreprocessorDefinitions>
       <MinimalRebuild>true</MinimalRebuild>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>

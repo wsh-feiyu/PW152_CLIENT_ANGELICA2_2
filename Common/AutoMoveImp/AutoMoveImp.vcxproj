@@ -118,7 +118,7 @@ xcopy  ..\lib\AutoMoveImp_su.lib  ..\..\lib\autopfimp\ /R/Y/Q</Command>
       <WarningLevel>Level3</WarningLevel>
       <MinimalRebuild>true</MinimalRebuild>
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
-      <AdditionalIncludeDirectories>$(SolutionDir)Angelica2_2\Output\a3dsdk\include;$(SolutionDir)Angelica2_2\Output\afsdk\include;$(SolutionDir)Angelica2_2\Output\amsdk\include;$(SolutionDir)Angelica2_2\Output\acsdk\include;$(SolutionDir)Libraries\DXSDK\Include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)Angelica2_2\Angelica3D\Header;$(SolutionDir)Angelica2_2\AngelicaMedia\Header;$(SolutionDir)Libraries\DXSDK\Include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>_USE_32BIT_TIME_T;WIN32;_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AssemblerListingLocation>.\Debug\</AssemblerListingLocation>
       <PrecompiledHeaderOutputFile>.\Debug\AutoMoveImp.pch</PrecompiledHeaderOutputFile>
@@ -155,7 +155,7 @@ xcopy  $(TargetDir)*.lib   $(SolutionDir)Output\lib /R/Y/Q</Command>
       <Optimization>MaxSpeed</Optimization>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <WarningLevel>Level3</WarningLevel>
-      <AdditionalIncludeDirectories>..\..\Engine\Output\3rdSDK\Include;..\..\Engine\Output\a3dsdk\Include;..\..\Engine\Output\acsdk\Include;..\..\Engine\Output\afsdk\Include;..\..\Engine\Output\amsdk\Include;..\GfxCommon;..\..\Libraries\DXSDK\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)Angelica2_2\Angelica3D\Header;$(SolutionDir)Angelica2_2\AngelicaMedia\Header;$(SolutionDir)Libraries\DXSDK\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>_USE_32BIT_TIME_T;WIN32;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AssemblerListingLocation>.\Release\</AssemblerListingLocation>
       <PrecompiledHeaderOutputFile>.\Release\AutoMoveImp.pch</PrecompiledHeaderOutputFile>

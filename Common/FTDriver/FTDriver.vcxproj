@@ -224,7 +224,7 @@ xcopy $(TargetDir)*.dll $(SolutionDir)CBin /R /Y /Q</Command>
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;_USRDLL;FTDRIVERDLL_EXPORTS;_CRT_SECURE_NO_DEPRECATE;_CRT_NON_CONFORMING_SWPRINTFS;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>false</ConformanceMode>
-      <AdditionalIncludeDirectories>$(SolutionDir)Common\FTDriver\;C:\Users\GUSTAVO\source\repos\PWClient-152\PWClient152\Common\FTDriver\freetype</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Common\FTDriver\;$(SolutionDir)Common\FTDriver\freetype</AdditionalIncludeDirectories>
       <ForceConformanceInForLoopScope>false</ForceConformanceInForLoopScope>
       <RuntimeTypeInfo>true</RuntimeTypeInfo>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>

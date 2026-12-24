@@ -95,7 +95,7 @@
     <ClCompile>
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
-      <AdditionalIncludeDirectories>$(SolutionDir)Engine\AngelicaCommon\Header;$(SolutionDir)Engine\AngelicaFile\Header;$(SolutionDir)Engine\AngelicaMedia\Header;$(SolutionDir)Engine\Angelica3D\Header;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Common\GfxCommon2\;$(SolutionDir)Common\AUInterface2\;$(SolutionDir)ElementCore\ElementClient\CCommon</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)Angelica2_2\AngelicaMedia\Header;$(SolutionDir)Angelica2_2\Angelica3D\Header;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Common\GfxCommon2\;$(SolutionDir)Common\AUInterface2\;$(SolutionDir)CCommon</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>_LIB;WIN32;NDEBUG;_WINDOWS;_FW_EDITOR;UNICODE;ANGELICA_2_2;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
@@ -129,7 +129,7 @@
     <ClCompile>
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
-      <AdditionalIncludeDirectories>$(SolutionDir)Engine\AngelicaCommon\Header;$(SolutionDir)Engine\AngelicaFile\Header;$(SolutionDir)Engine\AngelicaMedia\Header;$(SolutionDir)Engine\Angelica3D\Header;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Common\GfxCommon2\;$(SolutionDir)Common\AUInterface2\;$(SolutionDir)ElementCore\ElementClient\CCommon</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)Angelica2_2\AngelicaMedia\Header;$(SolutionDir)Angelica2_2\Angelica3D\Header;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Common\GfxCommon2\;$(SolutionDir)Common\AUInterface2\;$(SolutionDir)CCommon</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>_LIB;WIN32;NDEBUG;_WINDOWS;_FW_EDITOR;UNICODE;ANGELICA_2_2;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
@@ -197,7 +197,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='DebugCRTAllocator|Win32'">
     <ClCompile>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>$(SolutionDir)Engine\AngelicaCommon\Header;$(SolutionDir)Engine\AngelicaFile\Header;$(SolutionDir)Engine\AngelicaMedia\Header;$(SolutionDir)Engine\Angelica3D\Header;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Common\GfxCommon2\;$(SolutionDir)Common\AUInterface2\;$(SolutionDir)ElementCore\ElementClient\CCommon</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)Angelica2_2\AngelicaMedia\Header;$(SolutionDir)Angelica2_2\Angelica3D\Header;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Common\GfxCommon2\;$(SolutionDir)Common\AUInterface2\;$(SolutionDir)CCommon</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>_LIB;WIN32;_WINDOWS;_DEBUG;_FW_EDITOR;UNICODE;ANGELICA_2_2;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MinimalRebuild>true</MinimalRebuild>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>

@@ -188,7 +188,7 @@
     <ClCompile>
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
-      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\Mpg123\;$(SolutionDir)Libraries\Async\Include;$(SolutionDir)Engine\AngelicaMedia\Header;$(SolutionDir)Engine\Angelica3D\Header;$(SolutionDir)Engine\AngelicaFile\Header;$(SolutionDir)Engine\AngelicaCommon\Header;$(SolutionDir)bin\$(Configuration)-$(Platform)\AngelicaEngine;$(SolutionDir)bin\$(Configuration)-$(Platform)\Libraries;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Libraries\Strmbase\;$(SolutionDir)Libraries\Vorbis\;$(SolutionDir)Libraries\Ogg\</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\Mpg123\;$(SolutionDir)Libraries\Async\Include;$(SolutionDir)Angelica2_2\AngelicaMedia\Header;$(SolutionDir)Angelica2_2\Angelica3D\Header;$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)bin\$(Configuration)-$(Platform)\AngelicaEngine;$(SolutionDir)bin\$(Configuration)-$(Platform)\Libraries;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Libraries\Strmbase\;$(SolutionDir)Libraries\Vorbis\;$(SolutionDir)Libraries\Ogg\</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;UNICODE;_A_FORBID_NEWDELETE;_A_FORBID_MALLOC;_CRT_SECURE_NO_WARNINGS;_CRT_NON_CONFORMING_SWPRINTFS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
@@ -230,7 +230,7 @@ xcopy ".\header\*.h" "..\Output\amsdk\include\" /Y /D /R</Command>
     <ClCompile>
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
-      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\Mpg123\;$(SolutionDir)Libraries\Async\Include;$(SolutionDir)Engine\AngelicaMedia\Header;$(SolutionDir)Engine\Angelica3D\Header;$(SolutionDir)Engine\AngelicaFile\Header;$(SolutionDir)Engine\AngelicaCommon\Header;$(SolutionDir)bin\$(Configuration)-$(Platform)\AngelicaEngine;$(SolutionDir)bin\$(Configuration)-$(Platform)\Libraries;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Libraries\Strmbase\;$(SolutionDir)Libraries\Vorbis\;$(SolutionDir)Libraries\Ogg\</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\Mpg123\;$(SolutionDir)Libraries\Async\Include;$(SolutionDir)Angelica2_2\AngelicaMedia\Header;$(SolutionDir)Angelica2_2\Angelica3D\Header;$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)bin\$(Configuration)-$(Platform)\AngelicaEngine;$(SolutionDir)bin\$(Configuration)-$(Platform)\Libraries;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Libraries\Strmbase\;$(SolutionDir)Libraries\Vorbis\;$(SolutionDir)Libraries\Ogg\</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;_CRT_SECURE_NO_WARNINGS;_CRT_NON_CONFORMING_SWPRINTFS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
@@ -272,7 +272,7 @@ xcopy ".\header\*.h" "..\Output\amsdk\include\" /Y /D /R</Command>
     <ClCompile>
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
-      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\Mpg123\;$(SolutionDir)Libraries\Async\Include;$(SolutionDir)Engine\AngelicaMedia\Header;$(SolutionDir)Engine\Angelica3D\Header;$(SolutionDir)Engine\AngelicaFile\Header;$(SolutionDir)Engine\AngelicaCommon\Header;$(SolutionDir)bin\$(Configuration)-$(Platform)\AngelicaEngine;$(SolutionDir)bin\$(Configuration)-$(Platform)\Libraries;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Libraries\Strmbase\;$(SolutionDir)Libraries\Vorbis\;$(SolutionDir)Libraries\Ogg\</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\Mpg123\;$(SolutionDir)Libraries\Async\Include;$(SolutionDir)Angelica2_2\AngelicaMedia\Header;$(SolutionDir)Angelica2_2\Angelica3D\Header;$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)bin\$(Configuration)-$(Platform)\AngelicaEngine;$(SolutionDir)bin\$(Configuration)-$(Platform)\Libraries;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Libraries\Strmbase\;$(SolutionDir)Libraries\Vorbis\;$(SolutionDir)Libraries\Ogg\</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;UNICODE;_CRT_SECURE_NO_WARNINGS;_CRT_NON_CONFORMING_SWPRINTFS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
@@ -316,7 +316,7 @@ dbgrelease.bat</Command>
     <ClCompile>
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
-      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\Mpg123\;$(SolutionDir)Libraries\Async\Include;$(SolutionDir)Engine\AngelicaMedia\Header;$(SolutionDir)Engine\Angelica3D\Header;$(SolutionDir)Engine\AngelicaFile\Header;$(SolutionDir)Engine\AngelicaCommon\Header;$(SolutionDir)bin\$(Configuration)-$(Platform)\AngelicaEngine;$(SolutionDir)bin\$(Configuration)-$(Platform)\Libraries;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Libraries\Strmbase\;$(SolutionDir)Libraries\Vorbis\;$(SolutionDir)Libraries\Ogg\</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\Mpg123\;$(SolutionDir)Libraries\Async\Include;$(SolutionDir)Angelica2_2\AngelicaMedia\Header;$(SolutionDir)Angelica2_2\Angelica3D\Header;$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)bin\$(Configuration)-$(Platform)\AngelicaEngine;$(SolutionDir)bin\$(Configuration)-$(Platform)\Libraries;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Libraries\Strmbase\;$(SolutionDir)Libraries\Vorbis\;$(SolutionDir)Libraries\Ogg\</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;_A_FORBID_NEWDELETE;_A_FORBID_MALLOC;_CRT_SECURE_NO_WARNINGS;_CRT_NON_CONFORMING_SWPRINTFS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
@@ -357,7 +357,7 @@ xcopy ".\header\*.h" "..\Output\amsdk\include\" /Y /D /R</Command>
     </CustomBuildStep>
     <ClCompile>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\Mpg123\;$(SolutionDir)Libraries\Async\Include;$(SolutionDir)Engine\AngelicaMedia\Header;$(SolutionDir)Engine\Angelica3D\Header;$(SolutionDir)Engine\AngelicaFile\Header;$(SolutionDir)Engine\AngelicaCommon\Header;$(SolutionDir)bin\$(Configuration)-$(Platform)\AngelicaEngine;$(SolutionDir)bin\$(Configuration)-$(Platform)\Libraries;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Libraries\Strmbase\;$(SolutionDir)Libraries\Vorbis\;$(SolutionDir)Libraries\Ogg\</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\Mpg123\;$(SolutionDir)Libraries\Async\Include;$(SolutionDir)Angelica2_2\AngelicaMedia\Header;$(SolutionDir)Angelica2_2\Angelica3D\Header;$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)bin\$(Configuration)-$(Platform)\AngelicaEngine;$(SolutionDir)bin\$(Configuration)-$(Platform)\Libraries;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Libraries\Strmbase\;$(SolutionDir)Libraries\Vorbis\;$(SolutionDir)Libraries\Ogg\</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;_DEBUG;_LIB;UNICODE;_A_FORBID_NEWDELETE;_A_FORBID_MALLOC;_CRT_SECURE_NO_WARNINGS;_CRT_NON_CONFORMING_SWPRINTFS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MinimalRebuild>true</MinimalRebuild>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
@@ -399,7 +399,7 @@ xcopy ".\header\*.h" "..\Output\amsdk\include\" /Y /D /R</Command>
     </CustomBuildStep>
     <ClCompile>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\Mpg123\;$(SolutionDir)Libraries\Async\Include;$(SolutionDir)Engine\AngelicaMedia\Header;$(SolutionDir)Engine\Angelica3D\Header;$(SolutionDir)Engine\AngelicaFile\Header;$(SolutionDir)Engine\AngelicaCommon\Header;$(SolutionDir)bin\$(Configuration)-$(Platform)\AngelicaEngine;$(SolutionDir)bin\$(Configuration)-$(Platform)\Libraries;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Libraries\Strmbase\;$(SolutionDir)Libraries\Vorbis\;$(SolutionDir)Libraries\Ogg\</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\Mpg123\;$(SolutionDir)Libraries\Async\Include;$(SolutionDir)Angelica2_2\AngelicaMedia\Header;$(SolutionDir)Angelica2_2\Angelica3D\Header;$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)bin\$(Configuration)-$(Platform)\AngelicaEngine;$(SolutionDir)bin\$(Configuration)-$(Platform)\Libraries;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Libraries\Strmbase\;$(SolutionDir)Libraries\Vorbis\;$(SolutionDir)Libraries\Ogg\</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;_DEBUG;_LIB;_A_FORBID_NEWDELETE;_A_FORBID_MALLOC;_CRT_SECURE_NO_WARNINGS;_CRT_NON_CONFORMING_SWPRINTFS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MinimalRebuild>true</MinimalRebuild>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
@@ -442,7 +442,7 @@ xcopy ".\header\*.h" "..\Output\amsdk\include\" /Y /D /R</Command>
     <ClCompile>
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
-      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\Mpg123\;$(SolutionDir)Libraries\Async\Include;$(SolutionDir)Engine\AngelicaMedia\Header;$(SolutionDir)Engine\Angelica3D\Header;$(SolutionDir)Engine\AngelicaFile\Header;$(SolutionDir)Engine\AngelicaCommon\Header;$(SolutionDir)bin\$(Configuration)-$(Platform)\AngelicaEngine;$(SolutionDir)bin\$(Configuration)-$(Platform)\Libraries;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Libraries\Strmbase\;$(SolutionDir)Libraries\Vorbis\;$(SolutionDir)Libraries\Ogg\</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\Mpg123\;$(SolutionDir)Libraries\Async\Include;$(SolutionDir)Angelica2_2\AngelicaMedia\Header;$(SolutionDir)Angelica2_2\Angelica3D\Header;$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)bin\$(Configuration)-$(Platform)\AngelicaEngine;$(SolutionDir)bin\$(Configuration)-$(Platform)\Libraries;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Libraries\Strmbase\;$(SolutionDir)Libraries\Vorbis\;$(SolutionDir)Libraries\Ogg\</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;UNICODE;_CRT_SECURE_NO_WARNINGS;_CRT_NON_CONFORMING_SWPRINTFS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
@@ -527,7 +527,7 @@ xcopy ".\header\*.h" "..\Output\amsdk\include\" /Y /D /R</Command>
     </CustomBuildStep>
     <ClCompile>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\Mpg123\;$(SolutionDir)Libraries\Async\Include;$(SolutionDir)Engine\AngelicaMedia\Header;$(SolutionDir)Engine\Angelica3D\Header;$(SolutionDir)Engine\AngelicaFile\Header;$(SolutionDir)Engine\AngelicaCommon\Header;$(SolutionDir)bin\$(Configuration)-$(Platform)\AngelicaEngine;$(SolutionDir)bin\$(Configuration)-$(Platform)\Libraries;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Libraries\Strmbase\;$(SolutionDir)Libraries\Vorbis\;$(SolutionDir)Libraries\Ogg\</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\Mpg123\;$(SolutionDir)Libraries\Async\Include;$(SolutionDir)Angelica2_2\AngelicaMedia\Header;$(SolutionDir)Angelica2_2\Angelica3D\Header;$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)bin\$(Configuration)-$(Platform)\AngelicaEngine;$(SolutionDir)bin\$(Configuration)-$(Platform)\Libraries;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Libraries\Strmbase\;$(SolutionDir)Libraries\Vorbis\;$(SolutionDir)Libraries\Ogg\</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;_DEBUG;_LIB;UNICODE;_CRT_SECURE_NO_WARNINGS;_CRT_NON_CONFORMING_SWPRINTFS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MinimalRebuild>true</MinimalRebuild>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
