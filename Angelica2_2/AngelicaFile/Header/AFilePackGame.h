@@ -69,7 +69,18 @@ public:		//	Types
 		DWORD	dwCompressedLength;		//	The compressed data length;
 	};
 
-	struct FILEHEADER
+	struct FILEHEADER3
+{
+	DWORD	guardByte0;
+	DWORD	dwVersion;
+	DWORD	dwEntryOffset;
+	DWORD	dwFlags;
+	DWORD	pad;
+	char	szDescription[252];
+	DWORD	guardByte1;
+};
+
+struct FILEHEADER
 	{
 		DWORD	guardByte0;				//	0xabcdefab
 		DWORD	dwVersion;				//	Composed by two word version, major part and minor part;
@@ -125,6 +136,7 @@ private:
 	bool		m_bUseShortName;	//	Get rid of m_szFolder in each file name
 	
 	FILEHEADER	m_header;
+	FILEHEADER3	m_header3;		// v3 package header (0x00020003)
 	OPENMODE	m_mode;
 
 	FILEENTRY*				m_aFileEntries;			//	File entries

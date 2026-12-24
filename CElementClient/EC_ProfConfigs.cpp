@@ -35,6 +35,9 @@ bool CECProfConfig::IsRace(int race)const
 
 bool CECProfConfig::IsExist(int prof, int gender)const
 {
+	//	138 client data only ships models for professions 0..9; 10/11 do not exist
+	if (prof >= 10 || prof < 0)
+		return false;
 	if (IsProfession(prof) && IsGender(gender)){
 		static bool s_bExist[NUM_PROFESSION][NUM_GENDER] = {
 			{ true,  true},		//	0:ÎäÏÀ
@@ -47,8 +50,8 @@ bool CECProfConfig::IsExist(int prof, int gender)const
 			{ true,  true},		//	7:ÓðÁé
 			{ true,  true},		//	8:½£Áé
 			{ true,  true},		//	9:÷ÈÁé
-			{ true,  true},		//	10:Ò¹Ó°
-			{ true,  true},		//	11:ÔÂÏÉ
+			{ false, true},		//Ò¹Ó°
+			{ false, true},		//ÔÂÏÉ
 		};
 		return s_bExist[prof][gender];
 	}else{
@@ -83,8 +86,8 @@ bool CECProfConfig::CanShowOnCreate(int prof, int gender)const
 			true,		//	5:´Ì¿ÍÄÐ
 			true,		//	6:ÓðÃ¢ÄÐ
 			false,		//	7:ÓðÁéÄÐ
-			true,		//	8:½£ÁéÄÐ
-			false,		//	9:÷ÈÁéÄÐ
+			false,		//½£ÁéÄÐ
+			false,		//÷ÈÁéÄÐ
 			true,		//	8:Ò¹Ó°ÄÐ
 			false,		//	9:ÔÂÏÉÄÐ
 		};

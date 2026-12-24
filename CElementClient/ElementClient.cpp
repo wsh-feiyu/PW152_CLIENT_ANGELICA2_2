@@ -448,7 +448,7 @@ HANDLE g_hToSuspendMain					= NULL;
 DWORD g_dwMainThreadId					= 0;
 volatile bool g_bMainSuspened			= false;
 volatile bool g_bRenderSuspended		= true;
-volatile bool g_bMultiThreadRenderMode	= true;
+volatile bool g_bMultiThreadRenderMode	= false;	// 138 adaptation: single-threaded render path
 bool g_bIsWin98							= false;
 static bool _defence_thread_init		= false;
 extern volatile DWORD g_DenfenceTimeMark;

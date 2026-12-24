@@ -149,6 +149,9 @@
       <Culture>0x0804</Culture>
     </ResourceCompile>
     <Link>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(IntDir)ElementClient.map</MapFileName>
+      <MapExports>true</MapExports>
       <AdditionalOptions>/verbose %(AdditionalOptions)</AdditionalOptions>
       <AdditionalDependencies>AngelicaCommon.lib;AngelicaMedia.lib;AngelicaFile.lib;Angelica3D.lib;zlibwapi.lib;GfxCommon_NoAudio_d.lib;CHBasedCD_d.lib;AUInterface_d.lib;ws2_32.lib;Imm32.lib;dxguid.lib;d3d9.lib;d3dx9.lib;dsound.lib;glu32.lib;ddraw.lib;odbc32.lib;odbccp32.lib;SpeedTreeRT.lib;FTDriver.lib;FWEditorLib_d.lib;shlwapi.lib;wininet.lib;lua5.1.lib;LuaWrapper_d.lib;winmm.lib;Async.lib;strmbase.lib;zlib.lib;imagehlp.lib;psapi.lib;mpg123lib.lib;vorbis.lib;ogg.lib;immwrapper.lib;version.lib;strmiids.lib;WbemUuid.Lib;AutoMoveImp.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <SuppressStartupBanner>true</SuppressStartupBanner>
@@ -212,6 +215,9 @@
       <ManifestFile>$(IntDir)$(TargetFileName).intermediate.manifest</ManifestFile>
       <IgnoreSpecificDefaultLibraries>libci.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(IntDir)ElementClient.map</MapFileName>
+      <MapExports>true</MapExports>
       <ProgramDatabaseFile>..\..\bin\ElementClient_d_2_2.pdb</ProgramDatabaseFile>
       <GenerateMapFile>true</GenerateMapFile>
       <MapFileName>..\..\bin\ElementClient_d_2_2.map</MapFileName>
@@ -269,6 +275,9 @@
       <ManifestFile>$(IntDir)$(TargetFileName).intermediate.manifest</ManifestFile>
       <IgnoreSpecificDefaultLibraries>kernel32.lib;advapi32.lib;user32.lib;gdi32.lib;shell32.lib;comdlg32.lib;version.lib;mpr.lib;rasapi32.lib;winmm.lib;winspool.lib;vfw32.lib;secur32.lib;oleacc.lib;oledlg.lib;sensapi.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(IntDir)ElementClient.map</MapFileName>
+      <MapExports>true</MapExports>
       <ProgramDatabaseFile>$(IntDir)ElementClient_dr.pdb</ProgramDatabaseFile>
       <SubSystem>Windows</SubSystem>
       <OptimizeReferences>true</OptimizeReferences>
@@ -324,6 +333,9 @@
       <ManifestFile>$(IntDir)$(TargetFileName).intermediate.manifest</ManifestFile>
       <IgnoreSpecificDefaultLibraries>MSVCRT;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(IntDir)ElementClient.map</MapFileName>
+      <MapExports>true</MapExports>
       <ProgramDatabaseFile>$(IntDir)ElementClient_d.pdb</ProgramDatabaseFile>
       <GenerateMapFile>true</GenerateMapFile>
       <MapFileName>$(IntDir)ElementClient_d_2_2_CRT.map</MapFileName>
@@ -379,6 +391,9 @@
       <ManifestFile>$(IntDir)$(TargetFileName).intermediate.manifest</ManifestFile>
       <IgnoreSpecificDefaultLibraries>MSVCRT;libci.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(IntDir)ElementClient.map</MapFileName>
+      <MapExports>true</MapExports>
       <ProgramDatabaseFile>$(IntDir)ElementClient_d.pdb</ProgramDatabaseFile>
       <GenerateMapFile>true</GenerateMapFile>
       <MapFileName>$(IntDir)ElementClient_d_2_2.map</MapFileName>

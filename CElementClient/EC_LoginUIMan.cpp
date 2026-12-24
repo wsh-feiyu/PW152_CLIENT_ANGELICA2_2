@@ -1840,6 +1840,13 @@ CECCustomizeMgr * CECLoginUIMan::GetCustomizeMgr()
 
 bool CECLoginUIMan::LoadShowModel(int prof, int gender)
 {
+	//	138 client data has no models for professions 10/11; reject early so
+	//	any caller with an unsupported profession just gets a clean failure.
+	if (!CECProfConfig::Instance().IsExist(prof, gender))
+	{
+		a_LogOutput(1, "CECLoginUIMan::LoadShowModel, gated prof=%d gender=%d", prof, gender);
+		return false;
+	}
 	if (CECProfConfig::Instance().IsExist(prof, gender)){
 		CECLoginPlayer * & pPlayer = m_aModel[prof][gender];
 		if (!pPlayer){
@@ -1992,7 +1999,7 @@ void CECLoginUIMan::LoadRaceDisplayModels()
 	{
 		for (int j = 0; j < NUM_GENDER; ++ j)
 		{
-			if (CECProfConfig::Instance().CanShowOnCreate(i, j)){
+			if (CECProfConfig::Instance().IsExist(i, j) && CECProfConfig::Instance().CanShowOnCreate(i, j)){
 				LoadShowModel(i, j);
 			}
 		}

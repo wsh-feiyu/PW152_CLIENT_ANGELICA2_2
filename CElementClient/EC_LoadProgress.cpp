@@ -267,7 +267,11 @@ bool CECLoadProgress::Init(float Min, float Max)
 	//	Set process bar area
 	int BAR_LEFT(0), BAR_TOP(0);
 	GetProcessBarPosition(szProcBar, BAR_LEFT, BAR_TOP);
-	m_rcBar.SetRect(BAR_LEFT, BAR_TOP, BAR_LEFT + m_pBarPic->GetWidth(), BAR_TOP + m_pBarPic->GetHeight());
+	// 138 client files have no ProcBar tga; fall back to a default bar area
+	if (m_pBarPic)
+		m_rcBar.SetRect(BAR_LEFT, BAR_TOP, BAR_LEFT + m_pBarPic->GetWidth(), BAR_TOP + m_pBarPic->GetHeight());
+	else
+		m_rcBar.SetRect(BAR_LEFT, BAR_TOP, BAR_LEFT + 256, BAR_TOP + 32);
 	if (iWid != nDefaultWid || iHei != nDefaultHei)
 	{
 		m_rcBar.left	= (int)(m_rcBar.left * fScaleX + 0.5f);

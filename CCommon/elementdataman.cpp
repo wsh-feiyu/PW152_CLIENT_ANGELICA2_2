@@ -3912,6 +3912,38 @@ int elementdataman::save_data(const char * pathname)
 	return 0;
 }
 
+// ---------------------------------------------------------------------------
+// 138(v29) elements.data loader (P2 adaptation).
+// Table order and struct layouts follow pww138 cgame/gs/template (authoritative
+// v29 server code, verified against the 138 client files). Tables whose client
+// struct differs from the file layout are read through F138_* shadow structs
+// (elementtypes138.h) and converted field-by-field. Tables that only exist in
+// newer clients are NOT read from the 138 file (arrays stay empty). Tables that
+// only exist in 138 are read and discarded to keep the stream aligned.
+// ---------------------------------------------------------------------------
+
+#include "elementtypes138.h"
+
+// read a count-prefixed array of F shadow records, convert into client array
+#define LOAD138_TO(arr, T, F, CONV) do { \
+	unsigned int cnt_138 = 0; \
+	if(fread(&cnt_138, sizeof(unsigned int), 1, file) != 1) return -1; \
+	for(unsigned int i_138 = 0; i_138 < cnt_138; i_138++) { \
+		F raw_138; \
+		if(fread(&raw_138, sizeof(F), 1, file) != 1) return -1; \
+		T item_138; \
+		memset(&item_138, 0, sizeof(item_138)); \
+		CONV(raw_138, item_138); \
+		arr.push_back(item_138); \
+	} } while(0)
+
+// skip a count-prefixed array whose records are not used by the client
+#define SKIP138(F) do { \
+	unsigned int cnt_138 = 0; \
+	if(fread(&cnt_138, sizeof(unsigned int), 1, file) != 1) return -1; \
+	if(cnt_138 > 0 && fseek(file, (long)sizeof(F) * (long)cnt_138, SEEK_CUR) != 0) return -1; \
+} while(0)
+
 int elementdataman::load_data(const char * pathname)
 {
 	FILE * file;
@@ -3920,54 +3952,53 @@ int elementdataman::load_data(const char * pathname)
 
 	unsigned int version = 0;
 	fread(&version, sizeof(unsigned int), 1, file);
-	if( version != ELEMENTDATA_VERSION )
+	if( version != ELEMENTDATA_VERSION )	// 0x2000001d, 138 client data
 		return -1;
 
 	time_t t;
 	fread(&t, sizeof(time_t), 1, file);
 
+	// -- block 1 (before exporter tag) --
 	if(equipment_addon_array.load(file) != 0) return -1;
 	if(weapon_major_type_array.load(file) != 0) return -1;
 	if(weapon_sub_type_array.load(file) != 0) return -1;
-	if(weapon_essence_array.load(file) != 0) return -1;
+	LOAD138_TO(weapon_essence_array, WEAPON_ESSENCE, F138_WEAPON_ESSENCE, conv138_WEAPON_ESSENCE);
 	if(armor_major_type_array.load(file) != 0) return -1;
-	
-	if(armor_sub_type_array.load(file) != 0) return -1;
-	if(armor_essence_array.load(file) != 0) return -1;
-	if(decoration_major_type_array.load(file) != 0) return -1;
-	if(decoration_sub_type_array.load(file) != 0) return -1;
-	if(decoration_essence_array.load(file) != 0) return -1;
-	
 	if(medicine_major_type_array.load(file) != 0) return -1;
 	if(medicine_sub_type_array.load(file) != 0) return -1;
-	if(medicine_essence_array.load(file) != 0) return -1;
+	LOAD138_TO(medicine_essence_array, MEDICINE_ESSENCE, F138_MEDICINE_ESSENCE, conv138_MEDICINE_ESSENCE);
 	if(material_major_type_array.load(file) != 0) return -1;
 	if(material_sub_type_array.load(file) != 0) return -1;
 
+	// skip the computer's name of the exporter
+	unsigned int tag;
+	char buffer[1024];
+	unsigned int len;
+	fread(&tag, sizeof(unsigned int), 1, file);
+	fread(&len, sizeof(unsigned int), 1, file);
+	fread(buffer, len, 1, file);
+
+	// -- block 2 (after exporter tag) --
+	if(armor_sub_type_array.load(file) != 0) return -1;
+	LOAD138_TO(armor_essence_array, ARMOR_ESSENCE, F138_ARMOR_ESSENCE, conv138_ARMOR_ESSENCE);
+	if(decoration_major_type_array.load(file) != 0) return -1;
+	if(decoration_sub_type_array.load(file) != 0) return -1;
+	LOAD138_TO(decoration_essence_array, DECORATION_ESSENCE, F138_DECORATION_ESSENCE, conv138_DECORATION_ESSENCE);
 	if(material_essence_array.load(file) != 0) return -1;
 	if(damagerune_sub_type_array.load(file) != 0) return -1;
 	if(damagerune_essence_array.load(file) != 0) return -1;
 	if(armorrune_sub_type_array.load(file) != 0) return -1;
 	if(armorrune_essence_array.load(file) != 0) return -1;
 
-	// skip the computer's name of the exporter
-	unsigned int tag;
-	fread(&tag, sizeof(unsigned int), 1, file);
-	char buffer[1024];
-	unsigned int len;
-	fread(&len, sizeof(unsigned int), 1, file);
-	fread(buffer, len, 1, file);
-	fread(&t, sizeof(time_t), 1, file);
-	
 	if(skilltome_sub_type_array.load(file) != 0) return -1;
 	if(skilltome_essence_array.load(file) != 0) return -1;
-	if(flysword_essence_array.load(file) != 0) return -1;
+	LOAD138_TO(flysword_essence_array, FLYSWORD_ESSENCE, F138_FLYSWORD_ESSENCE, conv138_FLYSWORD_ESSENCE);
 	if(wingmanwing_essence_array.load(file) != 0) return -1;
 	if(townscroll_essence_array.load(file) != 0) return -1;
 
 	if(unionscroll_essence_array.load(file) != 0) return -1;
 	if(revivescroll_essence_array.load(file) != 0) return -1;
-	if(element_essence_array.load(file) != 0) return -1;	
+	if(element_essence_array.load(file) != 0) return -1;
 	if(taskmatter_essence_array.load(file) != 0) return -1;
 	if(tossmatter_essence_array.load(file) != 0) return -1;
 
@@ -3977,21 +4008,21 @@ int elementdataman::load_data(const char * pathname)
 	if(quiver_essence_array.load(file) != 0) return -1;
 	if(stone_sub_type_array.load(file) != 0) return -1;
 
-	if(stone_essence_array.load(file) != 0) return -1;
-	if(monster_addon_array.load(file) != 0) return -1;	
+	LOAD138_TO(stone_essence_array, STONE_ESSENCE, F138_STONE_ESSENCE, conv138_STONE_ESSENCE);
+	if(monster_addon_array.load(file) != 0) return -1;
 	if(monster_type_array.load(file) != 0) return -1;
-	if(monster_essence_array.load(file) != 0) return -1;
-	
+	LOAD138_TO(monster_essence_array, MONSTER_ESSENCE, F138_MONSTER_ESSENCE, conv138_MONSTER_ESSENCE);
+
 	if(npc_talk_service_array.load(file) != 0) return -1;
-	if(npc_sell_service_array.load(file) != 0) return -1;
+	LOAD138_TO(npc_sell_service_array, NPC_SELL_SERVICE, F138_NPC_SELL_SERVICE, conv138_NPC_SELL_SERVICE);
 	if(npc_buy_service_array.load(file) != 0) return -1;
 	if(npc_repair_service_array.load(file) != 0) return -1;
 	if(npc_install_service_array.load(file) != 0) return -1;
 	if(npc_uninstall_service_array.load(file) != 0) return -1;
 	if(npc_task_in_service_array.load(file) != 0) return -1;
-	if(npc_task_out_service_array.load(file) != 0) return -1;
+	LOAD138_TO(npc_task_out_service_array, NPC_TASK_OUT_SERVICE, F138_NPC_TASK_OUT_SERVICE, conv138_NPC_TASK_OUT_SERVICE);
 	if(npc_task_matter_service_array.load(file) != 0) return -1;
-	if(npc_skill_service_array.load(file) != 0) return -1;
+	LOAD138_TO(npc_skill_service_array, NPC_SKILL_SERVICE, F138_NPC_SKILL_SERVICE, conv138_NPC_SKILL_SERVICE);
 	if(npc_heal_service_array.load(file) != 0) return -1;
 	if(npc_transmit_service_array.load(file) != 0) return -1;
 
@@ -4000,9 +4031,9 @@ int elementdataman::load_data(const char * pathname)
 	if(npc_storage_service_array.load(file) != 0) return -1;
 	if(npc_make_service_array.load(file) != 0) return -1;
 	if(npc_decompose_service_array.load(file) != 0) return -1;
-	
+
 	if(npc_type_array.load(file) != 0) return -1;
-	if(npc_essence_array.load(file) != 0) return -1;
+	LOAD138_TO(npc_essence_array, NPC_ESSENCE, F138_NPC_ESSENCE, conv138_NPC_ESSENCE);
 
 	size_t sz = 0;
 	if(fread(&sz, sizeof(size_t), 1, file) != 1)	return -1;
@@ -4012,7 +4043,7 @@ int elementdataman::load_data(const char * pathname)
 		tp->load(file);
 		add_structure(tp->id_talk, tp);
 	}
-	
+
 	if(face_texture_essence_array.load(file) != 0) return -1;
 	if(face_shape_essence_array.load(file) != 0) return -1;
 	if(face_emotion_type_array.load(file) != 0) return -1;
@@ -4020,52 +4051,47 @@ int elementdataman::load_data(const char * pathname)
 	if(face_hair_essence_array.load(file) != 0) return -1;
 	if(face_moustache_essence_array.load(file) != 0) return -1;
 	if(colorpicker_essence_array.load(file) != 0) return -1;
-	if(customizedata_essence_array.load(file) != 0) return -1;
+	LOAD138_TO(customizedata_essence_array, CUSTOMIZEDATA_ESSENCE, F138_CUSTOMIZEDATA_ESSENCE, conv138_CUSTOMIZEDATA_ESSENCE);
 
 	if(recipe_major_type_array.load(file) != 0) return -1;
 	if(recipe_sub_type_array.load(file) != 0) return -1;
-	if(recipe_essence_array.load(file) != 0) return -1;
+	LOAD138_TO(recipe_essence_array, RECIPE_ESSENCE, F138_RECIPE_ESSENCE, conv138_RECIPE_ESSENCE);
 
 	if(enemy_faction_config_array.load(file) != 0) return -1;
-	if(character_class_config_array.load(file) != 0) return -1;
-	if(param_adjust_config_array.load(file) != 0) return -1;
-	if(player_action_info_config_array.load(file) != 0) return -1;
-	if(taskdice_essence_array.load(file) != 0) return -1;
+	LOAD138_TO(character_class_config_array, CHARRACTER_CLASS_CONFIG, F138_CHARRACTER_CLASS_CONFIG, conv138_CHARRACTER_CLASS_CONFIG);
+	LOAD138_TO(param_adjust_config_array, PARAM_ADJUST_CONFIG, F138_PARAM_ADJUST_CONFIG, conv138_PARAM_ADJUST_CONFIG);
+	LOAD138_TO(player_action_info_config_array, PLAYER_ACTION_INFO_CONFIG, F138_PLAYER_ACTION_INFO_CONFIG, conv138_PLAYER_ACTION_INFO_CONFIG);
+	LOAD138_TO(taskdice_essence_array, TASKDICE_ESSENCE, F138_TASKDICE_ESSENCE, conv138_TASKDICE_ESSENCE);
 
 	if(tasknormalmatter_essence_array.load(file) != 0) return -1;
 	if(face_faling_essence_array.load(file) != 0) return -1;
 	if(player_levelexp_config_array.load(file) != 0) return -1;
 	if(mine_type_array.load(file) != 0) return -1;
-	if(mine_essence_array.load(file) != 0) return -1;
+	LOAD138_TO(mine_essence_array, MINE_ESSENCE, F138_MINE_ESSENCE, conv138_MINE_ESSENCE);
 
 	if(npc_identify_service_array.load(file) != 0) return -1;
 	if(fashion_major_type_array.load(file) != 0) return -1;
 	if(fashion_sub_type_array.load(file) != 0) return -1;
-	if(fashion_essence_array.load(file) != 0) return -1;
+	LOAD138_TO(fashion_essence_array, FASHION_ESSENCE, F138_FASHION_ESSENCE, conv138_FASHION_ESSENCE);
 
 	if(faceticket_major_type_array.load(file) != 0) return -1;
 	if(faceticket_sub_type_array.load(file) != 0) return -1;
 	if(faceticket_essence_array.load(file) != 0) return -1;
 	if(facepill_major_type_array.load(file) != 0) return -1;
 	if(facepill_sub_type_array.load(file) != 0) return -1;
+	LOAD138_TO(facepill_essence_array, FACEPILL_ESSENCE, F138_FACEPILL_ESSENCE, conv138_FACEPILL_ESSENCE);
 
-	if(facepill_essence_array.load(file) != 0) return -1;
 	if(suite_essence_array.load(file) != 0) return -1;
 	if(gm_generator_type_array.load(file) != 0) return -1;
 	if(gm_generator_essence_array.load(file) != 0) return -1;
 	if(pet_type_array.load(file) != 0 ) return -1;
+	LOAD138_TO(pet_essence_array, PET_ESSENCE, F138_PET_ESSENCE, conv138_PET_ESSENCE);
 
-	if(pet_essence_array.load(file) != 0) return -1;
 	if(pet_egg_essence_array.load(file) != 0) return -1;
 	if(pet_food_essence_array.load(file) != 0) return -1;
 	if(pet_faceticket_essence_array.load(file) != 0) return -1;
 	if(fireworks_essence_array.load(file) != 0) return -1;
-
 	if(war_tankcallin_essence_array.load(file) != 0) return -1;
-
-	fread(&tag, sizeof(unsigned int), 1, file);
-	fread(&len, sizeof(unsigned int), 1, file);
-	fread(buffer, len, 1, file);
 
 	if(npc_war_towerbuild_service_array.load(file) != 0) return -1;
 	if(player_secondlevel_config_array.load(file) != 0) return -1;
@@ -4075,142 +4101,41 @@ int elementdataman::load_data(const char * pathname)
 	if(npc_petlearnskill_service_array.load(file) != 0) return -1;
 	if(npc_petforgetskill_service_array.load(file) != 0) return -1;
 	if(skillmatter_essence_array.load(file) != 0) return -1;
-	if(refine_ticket_essence_array.load(file) != 0) return -1;
-	if(destroying_essence_array.load(file) != 0) return -1;
-
-	if(npc_equipbind_service_array.load(file) != 0) return -1;
-	if(npc_equipdestroy_service_array.load(file) != 0) return -1;
-	if(npc_equipundestroy_service_array.load(file) != 0) return -1;
-	if(bible_essence_array.load(file) != 0) return -1;
-	if(speaker_essence_array.load(file) != 0) return -1;
-
-	if(autohp_essence_array.load(file) != 0) return -1;
-	if(automp_essence_array.load(file) != 0) return -1;
-	if(double_exp_essence_array.load(file) != 0) return -1;
-	if(transmitscroll_essence_array.load(file) != 0) return -1;
-	if(dye_ticket_essence_array.load(file) != 0) return -1;
-
-	if(goblin_essence_array.load(file) != 0) return -1;
-	if(goblin_equip_type_array.load(file) != 0) return -1;
-	if(goblin_equip_essence_array.load(file) != 0) return -1;
-	if(goblin_exppill_essence_array.load(file) != 0) return -1;
-	if(sell_certificate_essence_array.load(file) != 0) return -1;
-
-	if(target_item_essence_array.load(file) != 0) return -1;
-	if(look_info_essence_array.load(file) != 0) return -1;
-	if(upgrade_production_config_array.load(file) != 0) return -1;
-	if(acc_storage_blacklist_config_array.load(file) != 0) return -1;
+	// -- 138-only tables: read and discard to keep the stream aligned --
+	SKIP138(F138_HOMEMATTER_SUB_TYPE);
+	SKIP138(F138_HOMEMATTER_ESSENCE);
+	SKIP138(F138_HOMEANTIQUE_ESSENCE);
+	SKIP138(F138_HOMEANTIQUE_SUITE_ESSENCE);
+	SKIP138(F138_HOMESHENQI_ESSENCE);
+	SKIP138(F138_HOME_RECIPE_ESSENCE);
+	SKIP138(F138_COUPLE_JUMPTO_ESSENCE);
+	LOAD138_TO(target_item_essence_array, TARGET_ITEM_ESSENCE, F138_TARGET_ITEM_ESSENCE, conv138_TARGET_ITEM_ESSENCE);
+	LOAD138_TO(refine_ticket_essence_array, REFINE_TICKET_ESSENCE, F138_REFINE_TICKET_ESSENCE, conv138_REFINE_TICKET_ESSENCE);
 	if(face_hair_texture_map_array.load(file) != 0) return -1;
-
-	if(multi_exp_config_array.load(file) != 0) return -1;
-	if(inc_skill_ability_essence_array.load(file) != 0) return -1;
-	if(god_evil_convert_config_array.load(file) != 0) return -1;
-	if(wedding_config_array.load(file) != 0) return -1;
-	if(wedding_bookcard_essence_array.load(file) != 0) return -1;
-
-	if(wedding_invitecard_essence_array.load(file) != 0) return -1;
-	if(sharpener_essence_array.load(file) != 0) return -1;
+	SKIP138(F138_ADDONRUNE_SUB_TYPE);
+	SKIP138(F138_ADDONRUNE_ESSENCE);
+	SKIP138(F138_ADDONRUNE_ARRAY_ESSENCE);
+	SKIP138(F138_POWER_STONE_ESSENCE);
+	LOAD138_TO(dynskillequip_essence_array, DYNSKILLEQUIP_ESSENCE, F138_DYNSKILLEQUIP_ESSENCE, conv138_DYNSKILLEQUIP_ESSENCE);
+	LOAD138_TO(congregate_essence_array, CONGREGATE_ESSENCE, F138_CONGREGATE_ESSENCE, conv138_CONGREGATE_ESSENCE);
+	LOAD138_TO(fashion_weapon_config_array, FASHION_WEAPON_CONFIG, F138_FASHION_WEAPON_CONFIG, conv138_FASHION_WEAPON_CONFIG);
+	SKIP138(F138_TASKNORMALMATTER2_ESSENCE);
+	SKIP138(F138_FASHION2_MAJOR_TYPE);
+	SKIP138(F138_FASHION2_SUB_TYPE);
+	SKIP138(F138_FASHION2_ESSENCE);
+	LOAD138_TO(touch_shop_config_array, TOUCH_SHOP_CONFIG, F138_TOUCH_SHOP_CONFIG, conv138_TOUCH_SHOP_CONFIG);
+	SKIP138(F138_ENCHANT_CONFIG);
+	SKIP138(F138_ENCHANT_TICKET_ESSENCE);
 	if(face_thirdeye_essence_array.load(file) != 0) return -1;
-	if(faction_fortress_config_array.load(file) != 0) return -1;
-	if(faction_building_sub_type_array.load(file) != 0) return -1;
+	LOAD138_TO(title_config_array, TITLE_CONFIG, F138_TITLE_CONFIG, conv138_TITLE_CONFIG);
+	LOAD138_TO(complex_title_config_array, COMPLEX_TITLE_CONFIG, F138_COMPLEX_TITLE_CONFIG, conv138_COMPLEX_TITLE_CONFIG);
+	SKIP138(F138_TRICKBATTLE_CONFIG);
 
-	if(faction_building_essence_array.load(file) != 0) return -1;
-	if(faction_material_essence_array.load(file) != 0) return -1;
-	if(congregate_essence_array.load(file) != 0) return -1;	
-	
-	if(engrave_major_type_array.load(file) != 0) return -1;
-	if(engrave_sub_type_array.load(file) != 0) return -1;
-	if(engrave_essence_array.load(file) != 0) return -1;
-	if(npc_engrave_service_array.load(file) != 0) return -1;
-	if(npc_randprop_service_array.load(file) != 0) return -1;
-	
-	if(randprop_type_array.load(file) != 0) return -1;
-	if(randprop_essence_array.load(file) != 0) return -1;
-	if(wiki_taboo_config_array.load(file) != 0) return -1;
-	if(force_config_array.load(file) != 0) return -1;
-	if(force_token_essence_array.load(file) != 0) return -1;
-
-	if(npc_force_service_array.load(file) != 0) return -1;
-	if(player_death_drop_config_array.load(file) != 0) return -1;
-	if(dynskillequip_essence_array.load(file) != 0) return -1;
-	if(consume_points_config_array.load(file) != 0) return -1;
-	if(online_awards_config_array.load(file) != 0) return -1;
-	
-	if(country_config_array.load(file) != 0) return -1;
-	if(gm_activity_config_array.load(file) != 0) return -1;
-	if(fashion_weapon_config_array.load(file) != 0) return -1;
-	if(pet_evolve_config_array.load(file) != 0) return -1;
-	if(pet_evolved_skill_config_array.load(file) != 0) return -1;
-
-	if(money_convertible_essence_array.load(file) != 0) return -1;
-	if(stone_change_recipe_type_array.load(file) != 0) return -1;
-	if(stone_change_recipe_array.load(file) != 0) return -1;
-	if(meridian_config_array.load(file) != 0) return -1;
-	if(pet_evolved_skill_rand_config_array.load(file) != 0) return -1;
-
-	if(autotask_display_config_array.load(file) != 0) return -1;
-	if(touch_shop_config_array.load(file) != 0) return -1;
-	if(title_config_array.load(file) != 0) return -1;
-	if(complex_title_config_array.load(file) != 0) return -1;
-	if(monster_spirit_essence_array.load(file) != 0) return -1;
-
-	if(player_spirit_config_array.load(file) != 0) return -1;
-	if(player_reincarnation_config_array.load(file) != 0) return -1;
-	if(history_stage_config_array.load(file) != 0) return -1;
-	if(history_advance_config_array.load(file) != 0) return -1;
-	if(autoteam_config_array.load(file) != 0) return -1;
-
-	if(player_realm_config_array.load(file) != 0) return -1;
-	if(chariot_config_array.load(file) != 0) return -1;
-	if(chariot_war_config_array.load(file) != 0) return -1;
-	if(poker_levelexp_config_array.load(file) != 0) return -1;
-	if(poker_suite_essence_array.load(file) != 0) return -1;
-
-	if(poker_dice_essence_array.load(file) != 0) return -1;
-	if(poker_sub_type_array.load(file) != 0) return -1;
-	if(poker_essence_array.load(file) != 0) return -1;
-	if(token_shop_config_array.load(file) != 0) return -1;
-	if(shop_token_essence_array.load(file) != 0) return -1;
-
-	if(gt_config_array.load(file) != 0) return -1;
-	if(rand_shop_config_array.load(file) != 0) return -1;
-	if(profit_time_config_array.load(file) != 0) return -1;
-	if(faction_pvp_config_array.load(file) != 0) return -1;
-	if(universal_token_essence_array.load(file) != 0) return -1;
-
-	if(task_list_config_array.load(file) != 0) return -1;
-	if(task_dice_by_weight_config_array.load(file) != 0) return -1;
-	if(fashion_suite_essence_array.load(file) != 0) return -1;
-	if(fashion_best_color_config_array.load(file)!=0) return -1;
-	if(sign_award_config_array.load(file)!=0) return -1;
-	
-	if(astrolabe_essence_array.load(file)!=0) return -1;
-	if(astrolabe_random_addon_essence_array.load(file)!=0) return -1;
-	if(astrolabe_inc_inner_point_value_essence_array.load(file)!=0) return -1;
-	if(astrolabe_inc_exp_essence_array.load(file)!=0) return -1;
-	if(item_package_by_profession_essence_array.load(file)!=0) return -1;
-
-	if(astrolabe_levelexp_config_array.load(file)!=0) return -1;
-	if(astrolabe_addon_random_config_array.load(file)!=0) return -1;
-	if(astrolabe_appearance_config_array.load(file)!=0) return -1;
-	if(equip_make_hole_config_array.load(file)!=0) return -1;
-	if(solo_tower_challenge_level_config_array.load(file)!=0) return -1;
-
-	if(solo_tower_challenge_award_page_config_array.load(file)!=0) return -1;
-	if(solo_tower_challenge_award_list_config_array.load(file)!=0) return -1;
-	if(solo_tower_challenge_score_cost_config_array.load(file)!=0) return -1; 
-	if(mnfaction_war_config_array.load(file)!=0) return -1;
-	if(npc_cross_server_service_array.load(file)!=0) return -1;
-
-	if(fireworks2_essence_array.load(file) != 0) return -1;
-	if(fix_position_transmit_essence_array.load(file) != 0) return -1;
-	
-	//if(npc_lib_produce_service_array.load(file)!=0) return -1;
-	//if(lib_produce_recipe_array.load(file)!=0) return -1;
+	// 152-only tables (not present in the 138 file) are left empty on purpose.
 
 	setup_hash_map();
 
-	fclose(file);	
-	return 0;	
+	fclose(file);
+	return 0;
 }
 

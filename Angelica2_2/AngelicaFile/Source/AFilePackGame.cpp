@@ -23,6 +23,7 @@
 
 #define new A_DEBUG_NEW
 
+
 ///////////////////////////////////////////////////////////////////////////
 //
 //	Define and Macro
@@ -54,6 +55,13 @@ struct FILEENTRY_INFILE
 	DWORD	dwLength;				//	The length of this file;
 	DWORD	dwCompressedLength;		//	The compressed data length;
 	int		iAccessCnt;				//	Access counter used by OpenSharedFile
+};
+
+//	v3 package entry (version 0x00020003, used by newer official clients)
+struct FILEENTRY_INFILE3
+{
+	char	szFileName[260];		//	The file name of this entry;
+	DWORD	dwFields[7];			//	[1]=data offset, [3]=length, [4]=compressed length
 };
 
 ///////////////////////////////////////////////////////////////////////////
@@ -266,6 +274,106 @@ bool AFilePackGame::InnerOpen(const char* szPckPath, const char* szFolder, OPENM
 			ResortEntries();
 
 			// now we move entry point to the end of the file so to keep old entries here
+			if( m_bHasSafeHeader )
+				m_header.dwEntryOffset = nOffset;
+		}
+		else if (dwVersion == 0x00020003)
+		{
+			//	v3 package: same guards/masks as v2, larger header and entries
+			int i, iNumFile;
+
+			m_fpPackageFile->seek(nOffset - (sizeof(int) + sizeof(DWORD)), SEEK_SET);
+			m_fpPackageFile->read(&iNumFile, sizeof(int), 1);
+
+			//	276-byte header starts 288 bytes before EOF
+			//	(tail layout: [FILEHEADER3(276)][pad4][iNumFile][dwVersion])
+			m_fpPackageFile->seek(nOffset - (sizeof(FILEHEADER3) + 3 * sizeof(DWORD)), SEEK_SET);
+			m_fpPackageFile->read(&m_header3, sizeof(FILEHEADER3), 1);
+			if( strstr(m_header3.szDescription, "lica File Package") == NULL )
+				return false;
+			strncpy(m_header3.szDescription, AFPCK_COPYRIGHT_TAG, sizeof(m_header3.szDescription));
+
+			//	NOTE: unlike v2, we do not reject the package when the caller
+			//	does not expect encryption; the official v3 client packages are
+			//	always encrypted while the game opens every pck with bEncrypt=false.
+			m_header.dwFlags = 0;  // v3 data is plain zlib despite the flag
+			m_header.dwEntryOffset = m_header3.dwEntryOffset ^ AFPCK_MASKDWORD;
+
+			if( m_header3.guardByte0 != AFPCK_GUARDBYTE0 ||
+				m_header3.guardByte1 != AFPCK_GUARDBYTE1 )
+			{
+				AFERRLOG(("AFilePackGame::Open(), GuardBytes corrupted [%s]", szPckPath));
+				return false;
+			}
+
+			m_fpPackageFile->seek(m_header.dwEntryOffset, SEEK_SET);
+
+			m_aFileEntries = new FILEENTRY[iNumFile];
+			if (!m_aFileEntries)
+			{
+				AFERRLOG(("AFilePackGame::Open(), Not enough memory for entries [%s]", szPckPath));
+				return false;
+			}
+			memset(m_aFileEntries, 0, sizeof (FILEENTRY) * iNumFile);
+			m_iNumEntry = iNumFile;
+
+			for (i=0; i < iNumFile; i++)
+			{
+				FILEENTRY* pEntry = &m_aFileEntries[i];
+
+				int nCompressedSize;
+				m_fpPackageFile->read(&nCompressedSize, sizeof(int), 1);
+				nCompressedSize ^= AFPCK_MASKDWORD;
+
+				int nCheckSize;
+				m_fpPackageFile->read(&nCheckSize, sizeof(int), 1);
+				nCheckSize = nCheckSize ^ AFPCK_CHECKMASK ^ AFPCK_MASKDWORD;
+
+				if( nCompressedSize != nCheckSize )
+				{
+					AFERRLOG(("AFilePackGame::Open(), Check Byte Error!"));
+					return false;
+				}
+
+				BYTE* pEntryCompressed = (BYTE*)a_malloctemp(nCompressedSize);
+				if (!pEntryCompressed)
+				{
+					AFERRLOG(("AFilePackGame::Open(), Not enough memory !"));
+					return false;
+				}
+
+				m_fpPackageFile->read(pEntryCompressed, nCompressedSize, 1);
+				DWORD dwEntrySize = sizeof (FILEENTRY_INFILE3);
+				FILEENTRY_INFILE3 tempEntry;
+
+				if (dwEntrySize == nCompressedSize)
+				{
+					memcpy(&tempEntry, pEntryCompressed, sizeof (FILEENTRY_INFILE3));
+				}
+				else
+				{
+					if (0 != AFilePackage::Uncompress(pEntryCompressed, nCompressedSize, (LPBYTE) &tempEntry, &dwEntrySize))
+					{
+						a_freetemp(pEntryCompressed);
+						AFERRLOG(("AFilePackGame::Open(), decode file entry fail!"));
+						return false;
+					}
+
+					ASSERT(dwEntrySize == sizeof (FILEENTRY_INFILE3));
+				}
+
+				a_freetemp(pEntryCompressed);
+
+				NormalizeFileName(tempEntry.szFileName, false);
+
+				pEntry->szFileName = AllocFileName(tempEntry.szFileName, i, iNumFile);
+				pEntry->dwOffset = tempEntry.dwFields[1];
+				pEntry->dwLength = tempEntry.dwFields[3];
+				pEntry->dwCompressedLength = tempEntry.dwFields[4];
+			}
+
+			ResortEntries();
+
 			if( m_bHasSafeHeader )
 				m_header.dwEntryOffset = nOffset;
 		}

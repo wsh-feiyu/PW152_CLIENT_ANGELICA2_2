@@ -13,7 +13,7 @@
 	typedef int64_t	INT64;
 #endif
 
-#define ELEMENTDATA_VERSION		0x30000091
+#define ELEMENTDATA_VERSION		0x2000001d
 
 enum
 {
