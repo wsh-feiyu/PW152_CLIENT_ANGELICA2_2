@@ -248,7 +248,7 @@ xcopy .\header\*.h ..\Output\a3dsdk\include\ /Y /D /R
     <Lib>
       <AdditionalDependencies>AngelicaCommon.lib;AngelicaFile.lib;AngelicaMedia.lib;Async.lib;ogg.lib;strmbase.lib;vorbis.lib;ZLibLib.lib;dxguid.lib;d3d9.lib;d3dx9.lib;dsound.lib;dinput8.lib;DxErr.lib;winmm.lib;mpg123lib.lib;shlwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>$(SolutionDir)bin\$(Configuration)-$(Platform)\AngelicaEngine\$(ProjectName).lib</OutputFile>
-      <AdditionalLibraryDirectories>..\3rdSDK\Lib;..\..\lib;..\..\Libraries\DXSDK\Lib\Win32;..\..\bin\Release-Win32\AngelicaEngine;..\..\bin\Release-Win32\Libraries;..\..\Libraries\Async\Release;..\..\bin\Release SSE2-Win32\Libraries;..\..\Libraries\Ogg\bin\Release SSE2-Win32\Libraries;..\..\Libraries\Vorbis\bin\Release SSE2-Win32\Libraries;..\..\Libraries\ZLib\Release;..\..\Libraries\Mpg123\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\3rdSDK\Lib;..\..\lib;..\..\Libraries\lib;..\..\Libraries\DXSDK\Lib\Win32;..\..\bin\Release-Win32\AngelicaEngine;..\..\bin\Release-Win32\Libraries;..\..\Libraries\Async\Release;..\..\bin\Release SSE2-Win32\Libraries;..\..\Libraries\Ogg\bin\Release SSE2-Win32\Libraries;..\..\Libraries\Vorbis\bin\Release SSE2-Win32\Libraries;..\..\Libraries\ZLib\Release;..\..\Libraries\Mpg123\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <SuppressStartupBanner>true</SuppressStartupBanner>
     </Lib>
     <Bscmake>

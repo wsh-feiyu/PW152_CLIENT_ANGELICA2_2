@@ -147,7 +147,7 @@
     <Link>
       <AdditionalDependencies>imagehlp.lib;shlwapi.lib;wininet.lib;AngelicaCommon_d.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <SuppressStartupBanner>true</SuppressStartupBanner>
-      <AdditionalLibraryDirectories>$(SolutionDir)Libraries\DXSDK\Lib\Win32\;$(SolutionDir)Output\lib;$(SolutionDir)Angelica2_2\Output\acsdk\lib;$(SolutionDir)Angelica2_2\Output\afsdk\lib;$(SolutionDir)Angelica2_2\Output\amsdk\lib;$(SolutionDir)Angelica2_2\Output\a3dsdk\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SolutionDir)Libraries\lib;$(SolutionDir)bin\Release-Win32\AngelicaEngine;$(SolutionDir)bin\Release-Win32\Common;$(SolutionDir)bin\Release SSE2-Win32\Libraries;$(SolutionDir)Libraries\DXSDK\Lib\Win32\;$(SolutionDir)Output\lib;$(SolutionDir)Angelica2_2\Output\acsdk\lib;$(SolutionDir)Angelica2_2\Output\afsdk\lib;$(SolutionDir)Angelica2_2\Output\amsdk\lib;$(SolutionDir)Angelica2_2\Output\a3dsdk\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <ManifestFile>$(IntDir)$(TargetFileName).intermediate.manifest</ManifestFile>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <ProgramDatabaseFile>$(IntDir)ElementSkill_d.pdb</ProgramDatabaseFile>
