@@ -210,7 +210,7 @@ copy *.h "$(SolutionDir)Output\include\aui"
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
       <AdditionalIncludeDirectories>..\..\Angelica2.2\3rdSDK\include;..\..\Angelica2.2\output\3rdSDK\include\PropDlg;..\..\Angelica2.2\output\3rdSDK\include\Gfx;..\..\Angelica2.2\output\3rdSDK\include\LuaWrapper;$(SolutionDir)Common\AudioEngine\;$(SolutionDir)Common\GfxCommon2\;$(SolutionDir)Libraries\Lua5.1\;$(SolutionDir)Common\LuaWrapper\Include\;$(SolutionDir)Libraries\DXSDK\Include\;$(SolutionDir)Angelica2_2\Angelica3D\Header;$(SolutionDir)Angelica2_2\AngelicaMedia\Header;$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)CCommon\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;UNICODE;_ANGELICA22;_ANGELICA_AUDIO;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;UNICODE;_ANGELICA22;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <FunctionLevelLinking>true</FunctionLevelLinking>

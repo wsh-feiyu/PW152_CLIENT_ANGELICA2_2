@@ -250,7 +250,7 @@ xcopy ".\header\*.h" "..\Output\afsdk\include\" /Y /D /R</Command>
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
       <AdditionalIncludeDirectories>..\3rdSDK\Include;$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)bin\$(Configuration)-$(Platform)\Libraries;$(SolutionDir)bin\$(Configuration)-$(Platform)\AngelicaEngine;$(SolutionDir)Libraries\ZLib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;_CRT_SECURE_NO_WARNINGS;_CRT_NON_CONFORMING_SWPRINTFS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;UNICODE;_CRT_SECURE_NO_WARNINGS;_CRT_NON_CONFORMING_SWPRINTFS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <FunctionLevelLinking>true</FunctionLevelLinking>
@@ -377,7 +377,7 @@ xcopy ".\header\*.h" "..\Output\afsdk\include\" /Y /D /R</Command>
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
       <AdditionalIncludeDirectories>..\3rdSDK\Include;$(SolutionDir)Angelica2_2\AngelicaCommon\Header;$(SolutionDir)Angelica2_2\AngelicaFile\Header;$(SolutionDir)bin\$(Configuration)-$(Platform)\Libraries;$(SolutionDir)bin\$(Configuration)-$(Platform)\AngelicaEngine;$(SolutionDir)Libraries\ZLib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;_CRT_SECURE_NO_WARNINGS;_CRT_NON_CONFORMING_SWPRINTFS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;UNICODE;_CRT_SECURE_NO_WARNINGS;_CRT_NON_CONFORMING_SWPRINTFS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <FunctionLevelLinking>true</FunctionLevelLinking>
