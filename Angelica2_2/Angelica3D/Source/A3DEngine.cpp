@@ -1468,6 +1468,7 @@ void A3DEngine::SetA3DLitModelRender(A3DLitModelRender* pRender)
 A3DSkinRenderBase* A3DEngine::CreateSkinRender(bool bInit)
 {
 	A3DSkinRenderBase* pSkinRender = NULL;
+	g_A3DErrLog.Log("CreateSkinRender: HLSLEffectEnable = %d", g_pA3DConfig->GetFlagHLSLEffectEnable() ? 1 : 0);
 	if(g_pA3DConfig->GetFlagHLSLEffectEnable())  {
 		pSkinRender = new A3DSkinRenderWithEffect;
 	}

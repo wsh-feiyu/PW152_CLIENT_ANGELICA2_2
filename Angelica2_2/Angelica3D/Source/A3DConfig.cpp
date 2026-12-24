@@ -131,7 +131,8 @@ A3DConfig::A3DConfig()
 	m_bFlagLinearSprite		= false;
 	m_bFlagNewBoneScale		= true;
 	m_bFlagFAudioEnable		= false;
-	m_bFlagHLSLEffect		= true;
+	// 138 compat: 138-era engine has no HLSL effect path; keep it off by default
+	m_bFlagHLSLEffect		= false;
 	m_bFlagPerfHUD			= false;
 	m_bFlagNoReplaceBySdrx	= false;
     m_occType               = A3DOCCTYPE_NONE;
@@ -177,7 +178,8 @@ bool A3DConfig::LoadConfig(const char* szFile)
 	m_bFlagMotionBlur		= IniFile.GetValueAsBoolean(szSect, l_aA3DCfgKeys[A3DCK_MOTIONBLUR], m_bFlagMotionBlur);
 	m_bFlagNewBoneScale		= IniFile.GetValueAsBoolean(szSect, l_aA3DCfgKeys[A3DCK_NEWBONESCALE], m_bFlagNewBoneScale);
 	m_bFlagFAudioEnable		= IniFile.GetValueAsBoolean(szSect, l_aA3DCfgKeys[A3DCK_FAUDIOENABLE], m_bFlagFAudioEnable);
-	m_bFlagHLSLEffect		= IniFile.GetValueAsBoolean(szSect, l_aA3DCfgKeys[A3DCK_HLSLEFFECT], m_bFlagHLSLEffect);
+	// 138 compat: do not let angelica.cfg override hlsl_effect (138 resources lack HLSL sources)
+	// m_bFlagHLSLEffect		= IniFile.GetValueAsBoolean(szSect, l_aA3DCfgKeys[A3DCK_HLSLEFFECT], m_bFlagHLSLEffect);
 	m_bFlagPerfHUD			= IniFile.GetValueAsBoolean(szSect, l_aA3DCfgKeys[A3DCK_PERFHUD], m_bFlagPerfHUD);
 	m_bFlagNoReplaceBySdrx	= IniFile.GetValueAsBoolean(szSect, l_aA3DCfgKeys[A3DCK_DONOTREPLACEBYSDRX], m_bFlagNoReplaceBySdrx);
 	m_bFlagForceShaderVer20	= IniFile.GetValueAsBoolean(szSect, l_aA3DCfgKeys[A3DCK_FORCESHADERVER2], m_bFlagForceShaderVer20);

@@ -1258,13 +1258,13 @@ bool _InitGameApp()
 	//	Set language code page
 	a_SetCharCodePage((DWORD)g_GameCfgs.GetLanCodePage());	
 
-	//	╪сть GT дё©И
-	if (g_GameCfgs.GetEnableGT())
-	{
-		using namespace overlay;
-		GTOverlay::Instance().EnterMain(overlay::kGameRenderDX81);
-		a_LogOutput(1, "_InitGameApp, Load GT %s", GTOverlay::Instance().IsLoaded() ? "success" : "failure");
-	}
+	// 138 compat: disable NetEase GT overlay (138 client has no GT; DX8 hook crashes D3D9 engine)
+	// if (g_GameCfgs.GetEnableGT())
+	// {
+	// 	using namespace overlay;
+	// 	GTOverlay::Instance().EnterMain(overlay::kGameRenderDX81);
+	// 	a_LogOutput(1, "_InitGameApp, Load GT %s", GTOverlay::Instance().IsLoaded() ? "success" : "failure");
+	// }
 
 	return true;
 }

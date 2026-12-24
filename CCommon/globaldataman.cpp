@@ -600,16 +600,17 @@ bool globaldata_load()
 	}
 	domainFile.Close();
 
-	if (!loadimpl_domain2_data("Data\\domain2.data", 0))
-	{
-		a_LogOutput(1, "GlobalData_Load(), corrupted domain2.data file!");
-		return false;
-	}
-	if (!loadimpl_domain2_data("Data\\domain2_cross.data", 1))
-	{
-		a_LogOutput(1, "GlobalData_Load(), corrupted domain2_cross.data file!");
-		return false;
-	}
+	// 138 compat: no domain2/domain2_cross systems in 138 data, skip loading
+	// if (!loadimpl_domain2_data("Data\\domain2.data", 0))
+	// {
+	// 	a_LogOutput(1, "GlobalData_Load(), corrupted domain2.data file!");
+	// 	return false;
+	// }
+	// if (!loadimpl_domain2_data("Data\\domain2_cross.data", 1))
+	// {
+	// 	a_LogOutput(1, "GlobalData_Load(), corrupted domain2_cross.data file!");
+	// 	return false;
+	// }
 
 	// now load gshop items.
 	AFileImage gshopFile;
