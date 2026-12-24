@@ -1,0 +1,60 @@
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.dylib
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+
+# Executables
+*.exe
+*.out
+*.app
+
+# Visual Studio / IDE
+.vs/
+*.user
+*.suo
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+
+# Debug / Release / 构建输出目录
+bin/
+bin-int/
+lib/
+Output/
+Release/
+Debug/
+x64/
+x86/
+
+# 符号与调试信息
+*.pdb
+*.ilk
+*.idb
+*.exp
+*.lib
+*.dll
+*.cache
+
+# 备份文件
+*.bak
